@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorry Rukuuu ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffd1dc 0%, #ff9eb5 45%, #fbc2eb 100%);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* Floating Background Elements */
+    .floating-item {
+      position: fixed;
+      top: -10vh;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      animation: fallDown linear forwards;
+    }
+
+    @keyframes fallDown {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.85);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(112vh) rotate(360deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* Main Glass Card */
+    .card {
+      width: 100%;
+      max-width: 540px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border-radius: 32px;
+      padding: 42px 28px 34px;
+      box-shadow: 0 22px 50px rgba(214, 51, 108, 0.22);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      animation: cardEntrance 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Music Button */
+    .music-btn {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: linear-gradient(135deg, #ff5e8e, #ff2e63);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(255, 46, 99, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 8px 20px rgba(255, 46, 99, 0.38);
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeScreen 0.55s ease forwards;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeScreen {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .bandar-hero {
+      font-size: 74px;
+      margin-bottom: 12px;
+      display: inline-block;
+      animation: gentleFloat 2.4s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    .sorry-heading {
+      font-size: 29px;
+      font-weight: 800;
+      color: #e01e5a;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .sub-note {
+      font-size: 14.5px;
+      color: #666;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    /* Heartfelt Letter & Promises Box */
+    .letter-box {
+      width: 100%;
+      background: linear-gradient(145deg, #fff5f8, #ffeef4);
+      border: 1.5px solid #ffc2d4;
+      border-radius: 22px;
+      padding: 20px 18px;
+      text-align: left;
+      margin-bottom: 24px;
+      box-shadow: inset 0 1px 8px rgba(255, 255, 255, 0.9);
+    }
+
+    .letter-line {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: #3d3138;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .letter-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight {
+      color: #d81b60;
+      font-weight: 700;
+    }
+
+    .promise-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      background: #ffffff;
+      color: #c2185b;
+      border: 1px solid #ffb3c6;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(255, 105, 135, 0.1);
+    }
+
+    /* Next Button */
+    .next-btn {
+      background: linear-gradient(135deg, #ff416c, #ff2a5f);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 36px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(255, 42, 95, 0.35);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .next-btn:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 14px 28px rgba(255, 42, 95, 0.48);
+    }
+
+    /* Final Blast Screen */
+    .blast-stage {
+      position: relative;
+      width: 100%;
+      padding: 18px 8px;
+    }
+
+    .bandar-hug {
+      font-size: 86px;
+      margin-bottom: 12px;
+      animation: blastPulse 1.1s ease-in-out infinite alternate;
+    }
+
+    @keyframes blastPulse {
+      0% { transform: scale(1) rotate(-4deg); }
+      100% { transform: scale(1.16) rotate(4deg); }
+    }
+
+    .big-blast-text {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.25;
+      background: linear-gradient(135deg, #ff0844, #ff416c, #c2185b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+      animation: textPop 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes textPop {
+      0% { transform: scale(0.4); opacity: 0; }
+      80% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .blast-sub {
+      font-size: 16px;
+      color: #4a3b42;
+      line-height: 1.65;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .replay-btn {
+      background: #fff0f5;
+      color: #d81b60;
+      border: 1.5px solid #ff8fab;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .replay-btn:hover {
+      background: #ffe3ec;
+      transform: scale(1.04);
+    }
+
+    /* Blast Overlay Wave */
+    .blast-wave {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+    }
+
+    .blast-emoji {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      font-size: 28px;
+      pointer-events: none;
+      z-index: 30;
+      animation: explodeOut 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes explodeOut {
+      0% {
+        transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.5) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blast-wave" id="blastWave"></div>
+
+  <!-- Gentle Romantic Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="https://actions.google.com/sounds/v1/ambiences/romantic_music.ogg" type="audio/ogg">
+  </audio>
+
+  <main class="card">
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵 Play Music</button>
+
+    <!-- SCREEN 1: Sweet Bandar Sorry & Heartfelt Promises -->
+    <section class="screen active" id="screen1">
+      <div class="bandar-hero">🐒🥺❤️</div>
+      <h1 class="sorry-heading">Sorry Rukuuu...</h1>
+      <p class="sub-note">Your sweet, clumsy Bandar is here with all his heart for you 💕</p>
+
+      <div class="letter-box">
+        <p class="letter-line">
+          <span class="highlight">Sry Rukuuu</span>, I won't give u stress again. When I won't give u stress, u will not be searching for a break — this is my promise. I really won't give u stress.
+        </p>
+        <p class="letter-line">
+          We will talk about us, we will share things, and we will be focused about our future with proper things.
+        </p>
+        <p class="letter-line">
+          I know I promised on u, still u know I can't be without u. And also once in a week convo can happen ryt? And also sometimes promises will break for good reasons.
+        </p>
+
+        <div class="promise-pills">
+          <span class="pill">🤝 Zero Stress Promise</span>
+          <span class="pill">💬 Talk About Us & Share</span>
+          <span class="pill">🎯 Focused Future</span>
+          <span class="pill">📅 Once-a-Week Convo</span>
+          <span class="pill">🐒 Can't Be Without U</span>
+        </div>
+      </div>
+
+      <button class="next-btn" onclick="goToBandarBlast()">Next to Bandar 🐒➡️</button>
+    </section>
+
+    <!-- SCREEN 2: To Bandar + Big Love Blast -->
+    <section class="screen" id="screen2">
+      <div class="blast-stage">
+        <div class="bandar-hug">🐒💥💖</div>
+        <h1 class="big-blast-text">I LOVE U SOOO MUCH JAANU!!</h1>
+        <p class="blast-sub">
+          From your sweet Bandar to his favorite Rukuuu — my heart is always with u, jaanu! ❤️✨🐒
+        </p>
+        <button class="replay-btn" onclick="replayLoveBlast()">💥 Blast Love Again</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let isPlaying = false;
+
+    function toggleMusic() {
+      const audio = document.getElementById('bgMusic');
+      const btn = document.getElementById('musicBtn');
+      if (!isPlaying) {
+        audio.play().catch(() => {});
+        isPlaying = true;
+        btn.textContent = '🔇 Pause Music';
+      } else {
+        audio.pause();
+        isPlaying = false;
+        btn.textContent = '🎵 Play Music';
+      }
+    }
+
+    function goToBandarBlast() {
+      if (!isPlaying) {
+        toggleMusic();
+      }
+      document.getElementById('screen1').classList.remove('active');
+      document.getElementById('screen2').classList.add('active');
+      triggerBigLoveBlast();
+    }
+
+    function replayLoveBlast() {
+      triggerBigLoveBlast();
+    }
+
+    function triggerBigLoveBlast() {
+      const emojis = ['💖', '❤️', '💕', '💘', '🐒', '✨', '🥰', '💋', '🎉'];
+      const count = 75;
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'blast-emoji';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const distance = 120 + Math.random() * 340;
+        const dx = Math.cos(angle) * distance + 'px';
+        const dy = Math.sin(angle) * distance + 'px';
+        const rot = (Math.random() - 0.5) * 720 + 'deg';
+
+        el.style.setProperty('--dx', dx);
+        el.style.setProperty('--dy', dy);
+        el.style.setProperty('--rot', rot);
+        el.style.fontSize = (22 + Math.random() * 22) + 'px';
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1450);
+      }
+
+      // Extra rain of hearts after the blast
+      for (let j = 0; j < 25; j++) {
+        setTimeout(createFloatingHeart, j * 60);
+      }
+    }
+
+    function createFloatingHeart() {
+      const item = document.createElement('div');
+      item.className = 'floating-item';
+      const symbols = ['❤️', '💖', '💕', '🐒', '🌸', '✨'];
+      item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      item.style.left = Math.random() * 100 + 'vw';
+      item.style.fontSize = (16 + Math.random() * 16) + 'px';
+      const duration = 4 + Math.random() * 3.5;
+      item.style.animationDuration = duration + 's';
+
+      document.body.appendChild(item);
+      setTimeout(() => item.remove(), duration * 1000 + 200);
+    }
+
+    setInterval(createFloatingHeart, 380);
+  </script>
+</body>
+</html>
